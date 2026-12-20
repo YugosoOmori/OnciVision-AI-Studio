@@ -1,0 +1,8 @@
+{
+  "name": "oncivision-ai-studio",
+  "version-string": "0.6.2",
+  "builtin-baseline": "6ade29bbd5a4c7e99439ec52adbc63c073953a57",
+  "dependencies": [
+    "libraw"
+  ]
+}
