@@ -1,7 +1,7 @@
 #include "backgroundgrouper.h"
+#include "rawimagedecoder.h"
 
 #include <QImage>
-#include <QImageReader>
 #include <QFileInfo>
 #include <QColor>
 #include <QtMath>
@@ -168,14 +168,10 @@ QVector<RoomCluster> BackgroundGrouper::groupHierarchical(
     validIndices.reserve(files.size());
 
     for (int i = 0; i < files.size(); ++i) {
-        QImageReader reader(files.at(i));
-        reader.setAutoTransform(true);
-        reader.setDecideFormatFromContent(true);
-        reader.setScaledSize(QSize(192, 144));
-        const QImage image = reader.read();
+        const QImage image = RawImageDecoder::load(files.at(i), QSize(192, 144));
         if (image.isNull()) {
             if (warnings) warnings->append(QFileInfo(files.at(i)).fileName() +
-                ": decodare indisponibilă; pentru Sony ARW este necesară integrarea LibRaw.");
+                ": decodare indisponibilă; verifică suportul formatului și instalarea LibRaw pentru ARW.");
         } else {
             descriptors.append(describe(image));
             validIndices.append(i);
