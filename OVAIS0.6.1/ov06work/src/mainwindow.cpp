@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "backgroundgrouper.h"
+#include "rawimagedecoder.h"
 
 #include <QDir>
 #include <QDirIterator>
@@ -623,11 +624,7 @@ void MainWindow::updateGroupPreview()
         QVector<QImage> images;
         images.reserve(batch.size());
         for (const QString &file : batch) {
-            QImageReader reader(file);
-            reader.setAutoTransform(true);
-            reader.setScaledSize(QSize(180, 125));
-            reader.setDecideFormatFromContent(true);
-            images.append(reader.read());
+            images.append(RawImageDecoder::load(file, QSize(180, 125)));
         }
 
         if (!guard) return;
