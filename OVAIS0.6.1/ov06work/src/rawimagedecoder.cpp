@@ -1,6 +1,8 @@
 #include "rawimagedecoder.h"
 
+#include <QFile>
 #include <QFileInfo>
+#include <string>
 #include <QImageReader>
 
 #ifdef ONCIVISION_WITH_LIBRAW
